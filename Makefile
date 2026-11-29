@@ -30,9 +30,9 @@ check:
 	fi
 	@command -v node >/dev/null 2>&1 || { \
 	  echo "ERROR: no encuentro 'node'."; \
-	  echo "       Instala Node.js 20 o superior (version LTS) desde nodejs.org/en/download."; \
+	  echo "       Instala Node.js 22 o superior (version LTS) desde nodejs.org/en/download."; \
 	  exit 1; }
-	@node -e 'var v=+process.versions.node.split(".")[0]; if(v<20){console.error("ERROR: tienes Node "+process.versions.node+" y hace falta 20 o superior.");process.exit(1)}'
+	@node -e 'var v=+process.versions.node.split(".")[0]; if(v<22){console.error("ERROR: tienes Node "+process.versions.node+" y hace falta 22 o superior.");process.exit(1)}'
 	@echo "OK  blog-api: carpeta correcta y Node $$(node -v)."
 
 setup: check
@@ -45,7 +45,7 @@ setup: check
 	@echo ""
 	@echo "OK  blog-api listo. Arrancalo con 'make up' (http://localhost:3402)."
 
-up:
+up: check
 	node ace serve
 
 test:

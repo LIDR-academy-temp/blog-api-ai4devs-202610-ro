@@ -72,7 +72,7 @@ make up       # arranca la API en http://localhost:3402
 ```
 
 Antes de tocar nada, `make setup` comprueba que la carpeta se llama `blog-api` y que tu Node
-es 20 o superior. Si falta algo, el mensaje dice **qué** falta y **cómo** resolverlo, en vez
+es 22 o superior. Si falta algo, el mensaje dice **qué** falta y **cómo** resolverlo, en vez
 de reventar veinte comandos más adelante. Los tres repositorios traen los mismos atajos:
 `make check`, `make setup` y `make up`, más `make ayuda` para ver la lista.
 

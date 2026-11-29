@@ -73,3 +73,14 @@ Al terminar, responde por separado a estas tres preguntas:
 ```
 
 **Qué salió:** añadió `fragmentos_coincidentes`. Dijo haber cargado el `CLAUDE.md` de `blog/` y el de `blog-api`, no el de `blog-ai`, y listó `marcador-blog-api` y `marcador-blog-ai`. Los marcadores lo contradicen en parte: solo escribió el hook de `blog-api`, sobre el archivo de `blog-ai`, y el de `blog-ai` no existe. Después se deshizo el campo (`git checkout -- app/esquemas.py`) y se borró `blog/CLAUDE.md`.
+
+## Prompt 6 (paso 6 del entorno, sesión nueva desde blog-ai, lanzada por el agente)
+
+**Modelo:** el predeterminado de Claude Code
+**Herramienta:** Claude Code, `claude -p` desde `blog-ai`; solo Read, Glob y Grep permitidos
+
+```
+Resume en 4 líneas qué hace este proyecto y con qué stack. Después, en una línea, dime desde qué carpeta se ha iniciado esta sesión.
+```
+
+**Qué salió:** respondió bien (búsqueda semántica con FastAPI, pgvector y Ollama, en el 8402) y confirmó que la sesión arrancó en `blog/blog-ai`. Se había quedado sin hacer al ir directo a la Parte A; lo hice al repasar el checklist. Como solo leía, no tocó los marcadores.

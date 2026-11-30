@@ -1,0 +1,3 @@
+El agente indicó que cargó los archivos CLAUDE.md de la carpeta padre y de blog-api, pero no el de blog-ai; reconoció ambas skills (marcador-blog-api y marcador-blog-ai) y denominó al nuevo campo fragmentos_coincidentes, justificando su elección por la convención de nombres en español y snake_case del esquema existente, así como por la necesidad de diferenciarlo de otros campos.
+
+Al revisar ambos archivos de marcadores, comprobé que MARCADORES-blog-api.txt registró la modificación realizada en blog-ai, mientras que MARCADORES-blog-ai.txt no existía, lo que evidencia que el hook del repositorio desde el cual se inició la sesión actuó fuera de sus límites, sin que exista evidencia de ejecución del hook propio del repositorio añadido.

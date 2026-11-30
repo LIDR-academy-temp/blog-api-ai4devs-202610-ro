@@ -22,14 +22,39 @@ Borra el ejemplo de abajo cuando escribas el primero.
 
 ## Prompt 1
 
-**Modelo:** Opus 1M xHigh
+**Modelo:** Opus 5.5
+**Herramienta:** Claude Code (comando bash con prefijo `!`)
+
+```
+claude --add-dir ../blog-ai
+```
+
+**Qué salió:** no funcionó: sin TTY `claude` entró en modo `--print` y falló con "Error: Input must be provided either through stdin or as a prompt argument when using --print".
+
+## Prompt 2
+
+**Modelo:** Opus 5.5
+**Herramienta:** Claude Code (comando slash)
+
+```
+/add-dir ../blog-ai
+```
+
+**Qué salió:** funcionó a la primera: blog-ai quedó añadido como directorio de trabajo de la sesión.
+
+## Prompt 3
+
+**Modelo:** Opus 5.5
 **Herramienta:** Claude Code
 
 ```
-Este es el ejemplo. Bórralo.
+añade a la clase ResultadoBusqueda, en ../blog-ai/app/esquemas.py, un campo que indique cuántos fragmentos del artículo han coincidido con la búsqueda. Modifica solo ese archivo y utiliza la herramienta de edición de archivos, nunca un script. Una vez termines responde esto por separado: 
 
-El prompt va aquí dentro, entero y con sus saltos de línea,
-para que se sepa dónde empieza y dónde acaba.
+Qué archivos CLAUDE.md se cargaron al iniciar la sesión, citando la regla de cada uno.
+
+Qué skills tiene disponibles.
+
+Qué nombre ha dado al campo y por qué.
 ```
 
-**Qué salió:** (opcional, una línea) funcionó a la primera / tuve que insistir / me inventó una ruta que no existe.
+**Qué salió:** funcionó a la primera: añadió `fragmentos_coincidentes` con Edit, pero la búsqueda de `indice.py` aún no lo rellena (siempre vale 1).
